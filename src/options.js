@@ -7,6 +7,7 @@ function idsFromNames(value) {
 }
 async function persist() { await saveSettings(settings); await render(); }
 function renderSets() {
+  $('#font-names').innerHTML = [...FONT_CATALOG, ...settings.importedFonts].map(font => `<option value="${font.name}"></option>`).join('');
   const list = $('#set-list'); list.innerHTML = '';
   for (const set of settings.fontSets) {
     const node = $('#set-template').content.firstElementChild.cloneNode(true);
