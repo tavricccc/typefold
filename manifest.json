@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "字體集 Font Sets",
+  "version": "0.1.0",
+  "description": "離線管理網站字體集，保留網站圖示字型。",
+  "permissions": ["storage", "fontSettings", "unlimitedStorage"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "action": { "default_title": "字體集", "default_popup": "popup.html" },
+  "options_page": "options.html",
+  "background": { "service_worker": "src/background.js" },
+  "content_scripts": [{
+    "matches": ["http://*/*", "https://*/*"],
+    "js": ["src/shared.js", "src/content.js"],
+    "run_at": "document_start",
+    "all_frames": true
+  }],
+  "web_accessible_resources": [{
+    "resources": ["fonts/*"],
+    "matches": ["http://*/*", "https://*/*"]
+  }]
+}
