@@ -1,10 +1,10 @@
 (() => {
   const STYLE_ID = 'font-sets-style';
   const iconSelector = [
-    'svg', 'svg *', 'canvas', 'i', '[role="img"]', '[aria-hidden="true"]',
-    '[class*="icon" i]', '[class*="glyph" i]', '[class*="material" i]', '[class*="fa-" i]',
-    '[class*="fontawesome" i]', '[class*="bootstrap-icons" i]', '[class*="lucide" i]',
-    '[data-icon]', '[data-testid*="icon" i]'
+    'svg', 'svg *', 'canvas', 'canvas *', 'i', 'i *', '[role="img"]', '[role="img"] *', '[aria-hidden="true"]', '[aria-hidden="true"] *',
+    '[class*="icon" i]', '[class*="icon" i] *', '[class*="glyph" i]', '[class*="glyph" i] *', '[class*="material" i]', '[class*="material" i] *', '[class*="fa-" i]', '[class*="fa-" i] *',
+    '[class*="fontawesome" i]', '[class*="fontawesome" i] *', '[class*="bootstrap-icons" i]', '[class*="bootstrap-icons" i] *', '[class*="lucide" i]', '[class*="lucide" i] *',
+    '[data-icon]', '[data-icon] *', '[data-testid*="icon" i]', '[data-testid*="icon" i] *'
   ].join(', ');
 
   async function dataUrl(font) {
@@ -26,7 +26,7 @@
     const family = ids => ids.map(id => fontFamily(fontById(id, settings))).filter(Boolean).map(name => `'${escapeCss(name)}'`).join(', ');
     const body = `${family(set.body)}, system-ui, sans-serif`;
     const mono = `${family(set.mono)}, ui-monospace, monospace`;
-    return `${declarations.join('')}\n:root{--font-sets-body:${body};--font-sets-mono:${mono}}\nbody,body :where(p,h1,h2,h3,h4,h5,h6,li,td,th,dt,dd,label,legend,blockquote,figcaption,article,section,main,aside,nav,header,footer,button,input,textarea,select,[contenteditable="true"],[contenteditable="true"] *,[role="textbox"],[role="button"],[role="tab"],[role="menuitem"]):not(${iconSelector}){font-family:var(--font-sets-body)!important}\nbody :where(code,pre,kbd,samp,[class*="mono" i],[class*="code" i]):not(${iconSelector}){font-family:var(--font-sets-mono)!important}`;
+    return `${declarations.join('')}\n:root{--font-sets-body:${body};--font-sets-mono:${mono}}\nbody,body :where(*):not(${iconSelector}){font-family:var(--font-sets-body)!important}\nbody :where(code,pre,kbd,samp,[class*="mono" i],[class*="code" i]):not(${iconSelector}){font-family:var(--font-sets-mono)!important}`;
   }
   async function apply() {
     const settings = await getSettings();

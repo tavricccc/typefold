@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "字體集 Font Sets",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "離線管理網站字體集，保留網站圖示字型。",
   "permissions": ["storage", "fontSettings", "unlimitedStorage"],
   "host_permissions": ["http://*/*", "https://*/*"],
