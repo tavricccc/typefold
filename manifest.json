@@ -1,11 +1,17 @@
 {
   "manifest_version": 3,
-  "name": "字體集 Font Sets",
-  "version": "0.1.3",
-  "description": "離線管理網站字體集，保留網站圖示字型。",
+  "name": "Typefold",
+  "version": "0.1.4",
+  "description": "離線管理網站字體設定檔，保留網站圖示字型。",
   "permissions": ["storage", "fontSettings", "unlimitedStorage"],
   "host_permissions": ["http://*/*", "https://*/*"],
-  "action": { "default_title": "字體集", "default_popup": "popup.html" },
+  "icons": {
+    "16": "assets/icons/typefold-16.png",
+    "32": "assets/icons/typefold-32.png",
+    "48": "assets/icons/typefold-48.png",
+    "128": "assets/icons/typefold-128.png"
+  },
+  "action": { "default_title": "Typefold", "default_popup": "popup.html" },
   "options_page": "options.html",
   "background": { "service_worker": "src/background.js" },
   "content_scripts": [{
