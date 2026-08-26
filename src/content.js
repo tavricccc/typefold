@@ -40,4 +40,9 @@
   }
   apply();
   chrome.storage.onChanged.addListener(() => apply());
+  chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    if (message?.type !== 'typefold:refresh') return;
+    apply().then(() => sendResponse({ ok: true })).catch(error => sendResponse({ ok: false, error: String(error) }));
+    return true;
+  });
 })();

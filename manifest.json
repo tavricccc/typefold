@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
   "name": "Typefold",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "離線管理網站字體設定檔，保留網站圖示字型。",
-  "permissions": ["storage", "fontSettings", "unlimitedStorage"],
+  "permissions": ["storage", "tabs", "fontSettings", "unlimitedStorage"],
   "host_permissions": ["http://*/*", "https://*/*"],
   "icons": {
     "16": "assets/icons/typefold-16.png",

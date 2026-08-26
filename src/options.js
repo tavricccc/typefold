@@ -18,7 +18,12 @@ function idsFromNames(value) {
   const catalog = [...FONT_CATALOG, ...settings.importedFonts];
   return value.split(',').map(item => item.trim()).filter(Boolean).map(name => catalog.find(font => font.name.toLowerCase() === name.toLowerCase() || font.id === name)?.id).filter(Boolean);
 }
-async function persist() { await saveSettings(settings); await render(); }
+async function persist() {
+  await saveSettings(settings);
+  const tabs = await chrome.tabs.query({});
+  await Promise.all(tabs.map(tab => chrome.tabs.sendMessage(tab.id, { type: 'typefold:refresh' }).catch(() => undefined)));
+  await render();
+}
 function renderSets() {
   $('#font-names').innerHTML = [...FONT_CATALOG, ...settings.importedFonts].map(font => `<option value="${font.name}"></option>`).join('');
   const list = $('#set-list'); list.innerHTML = '';
