@@ -1,6 +1,6 @@
-# 字體集 Font Sets
+# Typefold
 
-一個完全離線的 Manifest V3 Chrome 擴展：用可設定的正文與程式碼字體集覆蓋一般網站，同時避開 SVG、圖示字型、私有區圖示字元與常見 icon class。
+一個完全離線的 Manifest V3 Chrome 擴展：用可設定的正文與程式碼字體設定檔覆蓋一般網站，同時避開 SVG、圖示字型、私有區圖示字元與常見 icon class。
 
 ## 安裝
 
@@ -14,4 +14,4 @@
 
 ## 授權
 
-HarmonyOS Sans 授權檔位於 `licenses/HarmonyOS-Sans-LICENSE.txt`。Inter 與 JetBrains Mono 請依其上游 SIL Open Font License 使用；MiSans 的使用權請依原始字檔授權處理。
+完整第三方字體授權與 MiSans 取得方式，見 `licenses/README.md`。
