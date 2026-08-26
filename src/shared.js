@@ -9,20 +9,31 @@ const FONT_CATALOG = [
 const DEFAULT_SETTINGS = {
   enabled: true,
   activeSetId: 'harmony-default',
+  profileDefaultsVersion: 2,
   disabledOrigins: [],
   fontSets: [{
     id: 'harmony-default', name: 'HarmonyOS 網頁',
-    body: ['inter', 'harmony-tc', 'harmony-sc'], mono: ['jetbrains-mono']
+    body: ['harmony-tc', 'harmony-sc'], mono: ['jetbrains-mono']
   }, {
     id: 'misans-default', name: 'MiSans 網頁',
-    body: ['inter', 'misans'], mono: ['jetbrains-mono']
+    body: ['misans'], mono: ['jetbrains-mono']
   }],
   importedFonts: []
 };
 
 async function getSettings() {
   const stored = await chrome.storage.sync.get(DEFAULT_SETTINGS);
-  return { ...DEFAULT_SETTINGS, ...stored };
+  const settings = { ...DEFAULT_SETTINGS, ...stored };
+  if ((stored.profileDefaultsVersion || 1) < 2) {
+    settings.fontSets = settings.fontSets.map(profile => {
+      if (profile.id === 'harmony-default' && profile.body.join(',') === 'inter,harmony-tc,harmony-sc') return { ...profile, body: ['harmony-tc', 'harmony-sc'] };
+      if (profile.id === 'misans-default' && profile.body.join(',') === 'inter,misans') return { ...profile, body: ['misans'] };
+      return profile;
+    });
+    settings.profileDefaultsVersion = 2;
+    await chrome.storage.sync.set({ fontSets: settings.fontSets, profileDefaultsVersion: 2 });
+  }
+  return settings;
 }
 async function saveSettings(settings) { await chrome.storage.sync.set(settings); }
 function fontById(id, settings) { return [...FONT_CATALOG, ...(settings.importedFonts || [])].find(font => font.id === id); }
