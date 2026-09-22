@@ -1,0 +1,19 @@
+{
+  "name": "typefold",
+  "version": "0.1.7",
+  "description": "離線管理網站字體設定檔，保留網站圖示字型。",
+  "main": "src/background.js",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "package": "node scripts/build.js"
+  },
+  "keywords": [
+    "chrome-extension",
+    "fonts",
+    "typography",
+    "offline",
+    "manifest-v3"
+  ],
+  "author": "tavricccc",
+  "license": "MIT"
+}
