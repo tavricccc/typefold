@@ -1,0 +1,10 @@
+Use case: stylized-concept
+Asset type: supporting visual for the official website of Typefold, an offline Chrome font extension
+Primary request: a beautiful abstract macro still life about typography and folding, suitable for a narrow wide editorial crop
+Scene/backdrop: cool soft gray studio surface
+Subject: one thick sheet of bright neutral paper folded once in a flowing S-like curve, with precise embossed blank typographic letterpress impression texture but absolutely no readable characters, faint deep forest-green shadow in the fold
+Style/medium: premium high-resolution editorial product photography, tactile paper fibers, restrained visual language, not a UI mockup
+Composition/framing: landscape 3:2, sculptural fold fills most of frame, strong negative space at right edge
+Lighting/mood: soft raking side light, crisp yet calm
+Color palette: off-white, graphite gray, muted forest green only
+Constraints: no text, no logos, no icons, no devices, no browser chrome, no watermark

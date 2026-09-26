@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-26T03:44:31Z",
+  "title": "Design System: Typefold Website",
+  "extensions": {
+    "colorMeta": {
+      "accent": { "role": "primary", "displayName": "Enabled Green", "canonical": "#1f6b4f" },
+      "ground": { "role": "neutral", "displayName": "Cool Ground", "canonical": "#f3f4f0" },
+      "paper": { "role": "neutral", "displayName": "Reading Paper", "canonical": "#fcfcf9" },
+      "ink": { "role": "neutral", "displayName": "Main Ink", "canonical": "#1b211e" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Chinese Display", "purpose": "Hero headline." },
+      "body": { "displayName": "Reading Text", "purpose": "Site explanations and specimen copy." },
+      "mono": { "displayName": "Code and Measurement", "purpose": "Code samples, range value, and install counters." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "control-feedback", "value": "transform 0.2s ease, background-color 0.2s ease, color 0.2s ease", "purpose": "Primary button and font-option feedback; removed for reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "wide-adjustment", "value": "1100px" },
+      { "name": "single-column", "value": "767px" },
+      { "name": "narrow-phone", "value": "560px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Filled site action used for installation and download.",
+      "html": "<button class=\"ds-button-primary\">安裝 Typefold</button>",
+      "css": ".ds-button-primary{min-height:52px;padding:11px 23px;border:0;border-radius:10px;background:#1f6b4f;color:#f7faf7;font:700 15px/1.25 'Harmony TC',system-ui,sans-serif;cursor:pointer;transition:transform .2s ease,background-color .2s ease}.ds-button-primary:hover{background:#18553f;transform:translateY(-2px)}.ds-button-primary:active{transform:none}.ds-button-primary:focus-visible{outline:3px solid #1f6b4f;outline-offset:4px}@media(prefers-reduced-motion:reduce){.ds-button-primary{transition:none}}"
+    },
+    {
+      "name": "Font Option",
+      "kind": "button",
+      "refersTo": "font-option",
+      "description": "Compact font choice beneath the live specimen.",
+      "html": "<button class=\"ds-font-option\" aria-pressed=\"true\">HarmonyOS</button>",
+      "css": ".ds-font-option{padding:7px 11px;border:1px solid #cbd2ca;border-radius:8px;background:transparent;color:#555e58;font:400 12px/1.4 'Harmony TC',system-ui,sans-serif;cursor:pointer}.ds-font-option:hover{border-color:#1f6b4f;color:#1f6b4f}.ds-font-option[aria-pressed=true]{background:#1f6b4f;border-color:#1f6b4f;color:#f7faf7}.ds-font-option:focus-visible{outline:3px solid #1f6b4f;outline-offset:4px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Reading Sheet",
+    "overview": "Typefold's website uses the bundled fonts as its main visual material. Cool neutral surfaces, green active states, and a working type specimen connect the site to the extension's interface.",
+    "keyCharacteristics": [
+      "Traditional Chinese reading text leads the composition.",
+      "Latin and code appear as real font specimens.",
+      "The paper-fold image supports the type demonstration.",
+      "Desktop paired sections become one reading column on phones."
+    ],
+    "rules": [
+      { "name": "The One Accent Rule", "body": "Green marks actions, selections, focus, and small technical emphasis.", "section": "colors" },
+      { "name": "The Type Is the Demonstration Rule", "body": "Use actual Chinese, Latin, and code samples to show the bundled families.", "section": "typography" },
+      { "name": "The Flat Surface Rule", "body": "Separate content with tone and fine borders; reserve movement for feedback.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use local product fonts and visible keyboard focus.",
+      "Do keep the live specimen controls attached to their sample."
+    ],
+    "donts": [
+      "Don't imply that the site's specimen changes browser settings.",
+      "Don't replace tonal separation with decorative shadows."
+    ]
+  }
+}

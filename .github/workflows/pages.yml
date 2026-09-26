@@ -1,0 +1,47 @@
+name: Publish website
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/configure-pages@v5
+      - name: Build extension ZIP
+        run: node scripts/build.js
+      - name: Stage static site
+        run: |
+          mkdir -p _site/assets/icons _site/fonts _site/site-assets _site/downloads _site/docs
+          cp index.html site.css site.js LICENSE _site/
+          cp assets/icons/typefold-32.png assets/icons/typefold-128.png _site/assets/icons/
+          cp fonts/harmony-tc-400.woff2 fonts/harmony-tc-500.woff2 fonts/harmony-tc-700.woff2 _site/fonts/
+          cp fonts/inter-variable.ttf fonts/jetbrains-mono-variable.ttf _site/fonts/
+          cp site-assets/paper-fold.webp _site/site-assets/
+          cp dist/typefold.zip _site/downloads/
+          cp manifest.json _site/docs/
+          cp -r licenses _site/
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

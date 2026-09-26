@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Typefold 是完全離線的 Chrome 字體擴充功能。自訂正文與程式碼字體，管理網站例外，保留原站圖示。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Typefold｜讓網頁照你的字體讀">
+  <meta property="og:description" content="離線管理網站的正文與程式碼字體。為每個網站，選一種更舒服的讀法。">
+  <meta name="theme-color" content="#f3f4f0">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/typefold-32.png">
+  <link rel="apple-touch-icon" href="assets/icons/typefold-128.png">
+  <link rel="preload" href="fonts/harmony-tc-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+  <title>Typefold｜讓網頁照你的字體讀</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="site-header">
+    <div class="site-header__inner shell">
+      <a class="brand" href="#top" aria-label="Typefold，回到頁首">
+        <img src="assets/icons/typefold-32.png" width="32" height="32" alt="">
+        <span>Typefold</span>
+      </a>
+      <nav class="main-nav" aria-label="主要導覽">
+        <a href="#features">功能</a>
+        <a href="#fonts">內建字體</a>
+        <a href="#privacy">隱私</a>
+      </nav>
+      <a class="header-link" href="#install">安裝 Typefold</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero shell" id="top" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <h1 id="hero-title">讓網頁，<br>照你的字體讀。</h1>
+        <p>Typefold 讓你自訂網站的正文與程式碼字體。選好設定檔，想套用的頁面就有一致的讀感。</p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#install">安裝 Typefold</a>
+          <a class="text-link" href="#features">了解功能</a>
+        </div>
+      </div>
+
+      <div class="specimen" aria-label="互動字體試排">
+        <div class="specimen__head">
+          <strong>在這裡試排</strong>
+          <span>這是網頁示範，不會更改瀏覽器設定</span>
+        </div>
+        <div class="specimen__sheet" id="specimen-sheet" data-font="harmony">
+          <p class="specimen__micro">Typefold specimen</p>
+          <p class="specimen__big">這一頁，<br>更好讀了。</p>
+          <p class="specimen__paragraph" id="specimen-paragraph">網站預設的字體不一定適合你。選好正文與程式碼字體，Typefold 就會在你開啟的頁面套用。</p>
+          <p class="specimen__latin">Every page, in your type.</p>
+          <p class="specimen__code">const reading = "yours";</p>
+        </div>
+        <div class="specimen__controls">
+          <div class="font-picker" role="group" aria-label="試排字體">
+            <button class="font-picker__button is-active" type="button" data-preview-font="harmony" aria-pressed="true">HarmonyOS</button>
+            <button class="font-picker__button" type="button" data-preview-font="inter" aria-pressed="false">Inter</button>
+            <button class="font-picker__button" type="button" data-preview-font="jetbrains" aria-pressed="false">JetBrains Mono</button>
+          </div>
+          <div class="size-control">
+            <label for="font-size">字級</label>
+            <input id="font-size" type="range" min="16" max="26" value="20">
+            <output id="font-size-value" for="font-size">20 px</output>
+          </div>
+          <p class="sr-only" id="preview-status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="manifesto" id="features" aria-labelledby="features-title">
+      <div class="shell manifesto__grid">
+        <div class="manifesto__copy">
+          <h2 id="features-title">換字體。<br>保留網站原本的樣子。</h2>
+          <p>正文與程式碼可以分開設定。Typefold 會避開 SVG、圖示字型與常見圖標元素，讓文字變得順眼，介面也照常顯示。</p>
+        </div>
+        <figure class="fold-image">
+          <img src="site-assets/paper-fold.webp" width="1536" height="1024" alt="一張紙形成柔和的摺線，呈現字體與紙面的質感" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <section class="capabilities shell" aria-label="Typefold 功能">
+      <div class="capabilities__lead">
+        <p>一套字體習慣，帶到每個常讀的網站。</p>
+      </div>
+      <div class="capabilities__list">
+        <article class="capability">
+          <h3>正文、程式碼分開選</h3>
+          <p>建立多組設定檔，分別安排正文字體與等寬字體的 fallback 順序，隨時切換。</p>
+        </article>
+        <article class="capability">
+          <h3>用內建字體，也用自己的字體</h3>
+          <p>直接選用內建字體、已安裝的系統字體，或匯入本機 WOFF2、WOFF、TTF、OTF 檔案。</p>
+        </article>
+        <article class="capability">
+          <h3>有些網站，保持原樣</h3>
+          <p>從工具列彈出選單暫停目前網站，也能在設定頁管理網站例外。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="font-section" id="fonts" aria-labelledby="fonts-title">
+      <div class="shell">
+        <div class="font-section__heading">
+          <h2 id="fonts-title">打開就能用的字體。</h2>
+          <p>字體檔隨擴充功能一起安裝，不需要在閱讀時向字體服務下載。</p>
+        </div>
+        <div class="font-showcase">
+          <div class="font-showcase__main">
+            <p class="font-showcase__name">HarmonyOS Sans TC / SC</p>
+            <p class="font-showcase__sample font-showcase__sample--han">閱讀，從字開始。</p>
+            <p class="font-showcase__note">繁體與簡體中文，備有 400、500、700 字重。</p>
+          </div>
+          <div class="font-showcase__pair">
+            <div class="font-showcase__sub">
+              <p class="font-showcase__name">Inter Variable</p>
+              <p class="font-showcase__sample font-showcase__sample--inter">A better page.</p>
+              <p class="font-showcase__note">西文字體，100-900 可變字重。</p>
+            </div>
+            <div class="font-showcase__sub">
+              <p class="font-showcase__name">JetBrains Mono Variable</p>
+              <p class="font-showcase__sample font-showcase__sample--mono">type: "clear";</p>
+              <p class="font-showcase__note">程式碼字體，100-800 可變字重。</p>
+            </div>
+          </div>
+        </div>
+        <p class="font-section__footnote">也支援手動加入 MiSans。請自行下載字型，命名為 <code>misans-vf.ttf</code>，放入擴充功能的 <code>fonts/</code> 資料夾，再重新載入擴充功能。<a href="https://hyperos.mi.com/font/en/download/" target="_blank" rel="noopener noreferrer">小米字體下載頁<span class="sr-only">（另開新分頁）</span></a></p>
+      </div>
+    </section>
+
+    <section class="privacy shell" id="privacy" aria-labelledby="privacy-title">
+      <div class="privacy__statement">
+        <h2 id="privacy-title">匯入的字型檔，存在瀏覽器本機。</h2>
+        <p>Typefold 本身沒有遙測，也不收集瀏覽資料。匯入的字型檔保存在 IndexedDB；設定使用 Chrome 的同步儲存空間，可能跟著你的 Chrome 帳戶同步。</p>
+      </div>
+      <div class="privacy__detail">
+        <h3>為什麼會要求網站權限？</h3>
+        <p>Typefold 需要在 HTTP 與 HTTPS 頁面套用字體設定。你可以在彈出選單停用單一網站；擴充功能所需權限列在 manifest 中。</p>
+        <a class="text-link" href="docs/manifest.json">查看權限清單</a>
+      </div>
+    </section>
+
+    <section class="install" id="install" aria-labelledby="install-title">
+      <div class="shell install__grid">
+        <div class="install__intro">
+          <h2 id="install-title">下載、解壓縮，載入 Chrome。</h2>
+          <p>下載擴充功能 ZIP，解壓縮後在 Chrome 載入未封裝項目。</p>
+          <a class="button button--primary" href="downloads/typefold.zip" download>下載 Typefold ZIP</a>
+        </div>
+        <ol class="install__steps">
+          <li><strong>解壓縮下載的 ZIP</strong><span>找到含有 <code>manifest.json</code> 的資料夾。</span></li>
+          <li><strong>開啟 Chrome 擴充功能頁</strong><span>在網址列輸入 <code>chrome://extensions</code>，開啟右上角的「開發人員模式」。</span></li>
+          <li><strong>載入未封裝項目</strong><span>點擊「載入未封裝項目」，選取剛才的資料夾。Typefold 就會出現在擴充功能清單。</span></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell site-footer__inner">
+      <div><strong>Typefold</strong><p>把閱讀調成自己習慣的樣子。</p></div>
+      <nav aria-label="頁尾導覽">
+        <a href="LICENSE">MIT 授權</a>
+        <a href="licenses/README.md">字體授權</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
